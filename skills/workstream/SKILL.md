@@ -38,7 +38,7 @@ Replace placeholders with actual paths and decisions. Omit unused scaffolding; d
 
 The root routing file records the objective, permitted scope, authoritative input locations, task ownership and dependency map. Include resolved, worker-accessible links to this skill's instructions and result template, and require workers to read them before attempting a task. Keep current task status there, with one writer. Point to contracts and results rather than repeating their contents. Identify the final result path before starting.
 
-Define tasks by independently checkable outcomes, not agent identities. Each has its own folder and `CONTEXT.md`. Use numbered names only when they express an order. Each task contract must identify the input version it uses, its allowed writes, its checks and what makes it stop.
+Define tasks by independently checkable outcomes, not agent identities. Each has its own folder and `CONTEXT.md`. Apply the stage-numbering convention in the workspace patterns reference so folder names show parallel work and dependent stages. Each task contract must identify the input version it uses, its allowed writes, its checks and what makes it stop.
 
 ## Execute and retain the working
 

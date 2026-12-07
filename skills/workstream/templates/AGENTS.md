@@ -10,9 +10,9 @@
 
 ## Task map
 
-<One entry per task, linking its CONTEXT.md and, once available, RESULT.md. Record its owner, status, dependencies and acceptance checks. Name one writer for this map. Pending tasks do not have results yet.>
+<One entry per task, linking its CONTEXT.md and, once available, RESULT.md. Record its stage, owner, status, exact dependencies and acceptance checks. Keep the stage and dependencies consistent with the folder structure. Name one writer for this map. Pending tasks do not have results yet.>
 
-- <Task> | <owner> | pending | requires <inputs or accepted tasks> | <contract path> | <result path when available>
+- <Stage and task folder> | <owner> | pending | requires <inputs or accepted tasks> | <contract path> | <result path when available>
 
 ## Final result
 
