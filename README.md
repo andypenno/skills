@@ -85,6 +85,7 @@ Grouped by domain. Every skill is discoverable and user-invocable; the pattern c
 | `handoff` | Your own work continues in another session or by another agent. | usually user |
 | `agent-brief` | An agent owning a different system needs a contract block carried to it. | auto |
 | `workstream` | Substantial work needs retained working files, explicit task contracts and `RESULT.md` handovers. | auto |
+| `tickets` | Writing to a ticket in any tracker: Problem, Repro, Cause, Fix, Done when, plus the Jira mechanics. | auto |
 
 ### Personal
 
