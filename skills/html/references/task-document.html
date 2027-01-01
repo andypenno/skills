@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan - TEMPLATE SUBJECT</title>
-<!-- Look: accent blue · h-plain · t-plain · f-sans · lead <component>   (SKILL.md §1) -->
 
 <!-- Theme init: blocking, runs before paint to prevent flash-of-wrong-theme (FOUC).
      Default landing state is dark; only a persisted "light" choice overrides. file:// safe (try/catch).
@@ -12,9 +11,9 @@
 <script>
   (function () {
     try {
-      var t = localStorage.getItem("theme");
+      var t = localStorage.getItem("html:task-document:theme");
       if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-      if (localStorage.getItem("toc") === "collapsed") document.documentElement.classList.add("toc-collapsed");
+      if (localStorage.getItem("html:task-document:toc") === "collapsed") document.documentElement.classList.add("toc-collapsed");
     } catch (e) { /* localStorage blocked on file:// in some browsers - keep default */ }
     try {
       if (matchMedia("(max-width: 900px)").matches) document.documentElement.classList.add("toc-collapsed");
@@ -233,6 +232,7 @@
 
   /* ---- Sidebar toolbar: collapse + theme toggle ---- */
   .toc-bar { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 14px; }
+  #theme-toggle { float: right; margin: 0 0 8px 12px; }
   .toc-btn { width: 30px; height: 30px; font: 600 14px/1 var(--sans); color: var(--muted);
     background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
   .toc-btn:hover, .toc-btn:focus-visible { color: var(--text); border-color: var(--accent); }
@@ -301,7 +301,7 @@
       --muted: #444; --code-bg: #f4f4f4; --chip: #eee;
       --accent: #0969da; --green: #1a7f37; --amber: #9a6700; --red: #cf222e;
       --accent-rgb: 9,105,218; --green-rgb: 26,127,55; --amber-rgb: 154,103,0; --red-rgb: 207,34,46; }
-    #toc, .copy-btn { display: none !important; }
+    #toc, #theme-toggle, .copy-btn { display: none !important; }
     body:has(#toc a) { padding-left: 0; }
     details { border: 1px solid #999; }
     details > summary::before { display: none; }
@@ -316,33 +316,19 @@
 <div class="wrap h-plain t-plain f-sans">   <!-- heading, title and type treatments; see their CSS blocks -->
 
   <header class="top">
+    <button class="toc-btn" id="theme-toggle" type="button" aria-label="Light theme" title="Toggle light/dark theme" hidden>◑</button>
     <h1>TEMPLATE SUBJECT</h1>
-    <p class="subtitle">One sentence on what this document is and who it is for.</p>
-    <dl class="facts">
-      <div><dt>Project</dt><dd><a href="#">Project name</a></dd></div>
-      <div><dt>Ticket</dt><dd><a href="#">ABC-123</a></dd></div>
-      <div><dt>Updated</dt><dd>YYYY-MM-DD</dd></div>
-    </dl>
-    <p class="legend stack">
-      <span><span class="tag now">NOW</span> ships independently</span>
-      <span><span class="tag gated">GATED</span> blocked on a dependency</span>
-      <span><span class="tag risk">RISK</span> needs a decision</span>
-    </p>
   </header>
 
-  <!-- The sidebar holds the contents and the theme toggle, so it stays in every doc. For a short one
-       (below about four h2s) add class="toc-collapsed" to <html> so it opens as a strip. -->
+  <!-- Keep contents navigation only when it helps readers move between sections. -->
   <nav id="toc" aria-label="On this page">
     <div class="toc-bar">
       <button class="toc-btn" id="toc-collapse" type="button" aria-label="Collapse contents" aria-expanded="true" title="Collapse contents">«</button>
-      <button class="toc-btn" id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme" hidden>◑</button>
     </div>
     <div class="toc-label">On this page</div>
   </nav>
 
-  <!-- The plan spine below is a worked example, not a required shape. Pick this document's sections
-       from SKILL.md §3's job table and delete every section here that does not apply. -->
-
+  <!-- Keep only the sections this task needs. -->
   <h2>Context</h2>
   <p>Why this change exists - the one-paragraph framing. Lead with the point; readers scan the first
      line of every section. Keep prose for reasoning; move any matrix into a table.</p>
@@ -399,10 +385,6 @@ function example() { return true; }</code></pre>
     <li class="file">path/to/critical/file/two.ext</li>
   </ul>
 
-  <footer class="meta" style="margin-top:3em;padding-top:1em;border-top:1px solid var(--border)">
-    &lt;doc type&gt; artifact · companion markdown at <code>~/.claude/plans/&lt;slug&gt;.md</code> (if present) ·
-    facts verified by &lt;how&gt;.
-  </footer>
 
 </div>
 
@@ -520,7 +502,7 @@ function example() { return true; }</code></pre>
         root.classList.add("toc-anim");
         root.classList.toggle("toc-collapsed");
         syncCollapse();
-        if (!narrow()) try { localStorage.setItem("toc", root.classList.contains("toc-collapsed") ? "collapsed" : "open"); } catch (e) {}
+        if (!narrow()) try { localStorage.setItem("html:task-document:toc", root.classList.contains("toc-collapsed") ? "collapsed" : "open"); } catch (e) {}
       });
       document.getElementById("toc").addEventListener("click", function (e) {
         if (narrow() && e.target.closest("a")) { root.classList.add("toc-collapsed"); syncCollapse(); }
@@ -531,10 +513,13 @@ function example() { return true; }</code></pre>
   /* ---- Theme toggle (persists if storage allows; works for the session regardless) ---- */
   try {
     var tg = document.getElementById("theme-toggle");
-    if (tg) { tg.hidden = false; tg.addEventListener("click", function () {
+    if (tg) {
+      tg.setAttribute("aria-pressed", document.documentElement.dataset.theme === "light");
+      tg.hidden = false; tg.addEventListener("click", function () {
       var next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
       document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) {}
+      tg.setAttribute("aria-pressed", next === "light");
+      try { localStorage.setItem("html:task-document:theme", next); } catch (e) {}
     }); }
   } catch (e) {}
 

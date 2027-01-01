@@ -7,9 +7,9 @@
 <script>
   (function () {
     try {
-      var t = localStorage.getItem("theme");
+      var t = localStorage.getItem("html:document-components:theme");
       if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-      if (localStorage.getItem("toc") === "collapsed") document.documentElement.classList.add("toc-collapsed");
+      if (localStorage.getItem("html:document-components:toc") === "collapsed") document.documentElement.classList.add("toc-collapsed");
     } catch (e) { /* localStorage blocked on file:// in some browsers - keep default */ }
     try {
       if (matchMedia("(max-width: 900px)").matches) document.documentElement.classList.add("toc-collapsed");
@@ -78,6 +78,7 @@
 
   /* ---- Sidebar toolbar: collapse + theme toggle ---- */
   .toc-bar { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 14px; }
+  #theme-toggle { float: right; margin: 0 0 8px 12px; }
   .toc-btn { width: 30px; height: 30px; font: 600 14px/1 var(--sans); color: var(--muted);
     background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
   .toc-btn:hover, .toc-btn:focus-visible { color: var(--text); border-color: var(--accent); }
@@ -108,7 +109,7 @@
     .toc-collapsed #toc { box-shadow: none; }
   }
 
-  /* ---- components: kept byte-for-byte in sync with template.html (the asset that ships) ---- */
+  /* ---- Optional task document components ---- */
   /* ---- Heading treatments: pick ONE per document, as a class on .wrap ---- */
   /* h-plain = the ruled h2 above (default) · h-num numbers every h2 · h-band tints it */
   .h-num { counter-reset: h2n; }
@@ -279,7 +280,7 @@
       --muted: #444; --code-bg: #f4f4f4; --chip: #eee;
       --accent: #0969da; --green: #1a7f37; --amber: #9a6700; --red: #cf222e;
       --accent-rgb: 9,105,218; --green-rgb: 26,127,55; --amber-rgb: 154,103,0; --red-rgb: 207,34,46; }
-    #toc, .copy-btn { display: none !important; }
+    #toc, #theme-toggle, .copy-btn { display: none !important; }
     body:has(#toc a) { padding-left: 0; }
     details { border: 1px solid #999; }
     details > summary::before { display: none; }
@@ -292,15 +293,15 @@
 <body>
 <div class="wrap">
 
+<button class="toc-btn" id="theme-toggle" type="button" aria-label="Light theme" title="Toggle light/dark theme" hidden>◑</button>
 <h1>Component gallery</h1>
 <p class="lead">Every component in the <code>html</code> skill, rendered above its copy-paste markup. Same
-   GitHub-dark design tokens as <code>template.html</code>. Toggle the theme (◑ in the sidebar) to preview the light variant.
+   GitHub-dark design tokens as <code>task-document.html</code>. Toggle the theme (◑ above) to preview the light variant.
    Charts at the bottom are the <em>opt-in</em> extras.</p>
 
 <nav id="toc" aria-label="On this page">
     <div class="toc-bar">
       <button class="toc-btn" id="toc-collapse" type="button" aria-label="Collapse contents" aria-expanded="true" title="Collapse contents">«</button>
-      <button class="toc-btn" id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme" hidden>◑</button>
     </div>
     <div class="toc-label">On this page</div>
   </nav>
@@ -394,7 +395,7 @@
   <div class="render">
     <div class="t-hero" style="margin:0"><header class="top">
       <h1 style="margin:0">Model gateway design</h1>
-      <p class="subtitle">One sentence on what this document is and who it is for.</p>
+      <p class="subtitle">Applies to installations running version 3 or earlier.</p>
       <dl class="facts">
         <div><dt>Project</dt><dd><a href="#">Agentic Flow</a></dd></div>
         <div><dt>Epic</dt><dd><a href="#">ABC-123</a></dd></div>
@@ -410,7 +411,7 @@
   </div>
 <pre><code>&lt;header class="top"&gt;
   &lt;h1&gt;Subject&lt;/h1&gt;
-  &lt;p class="subtitle"&gt;One sentence on what this is and who it is for.&lt;/p&gt;
+  &lt;p class="subtitle"&gt;Applies to installations running version 3 or earlier.&lt;/p&gt;
   &lt;dl class="facts"&gt;
     &lt;div&gt;&lt;dt&gt;Project&lt;/dt&gt;&lt;dd&gt;&lt;a href="…"&gt;Name&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
     &lt;div&gt;&lt;dt&gt;Updated&lt;/dt&gt;&lt;dd&gt;YYYY-MM-DD&lt;/dd&gt;&lt;/div&gt;
@@ -421,7 +422,7 @@
 
 <h2>The look - accent, headings, title, type</h2>
 <p class="lead">Accent is <code>data-accent</code> on <code>&lt;html&gt;</code>; the other three are classes on <code>.wrap</code>.
-   With the lead display these are the five slots SKILL.md §1 has you vary per document.</p>
+   Use any combination that suits the document.</p>
 <div class="demo">
   <div class="render">
     <p class="legend">
@@ -709,7 +710,7 @@
         root.classList.add("toc-anim");
         root.classList.toggle("toc-collapsed");
         syncCollapse();
-        if (!narrow()) try { localStorage.setItem("toc", root.classList.contains("toc-collapsed") ? "collapsed" : "open"); } catch (e) {}
+        if (!narrow()) try { localStorage.setItem("html:document-components:toc", root.classList.contains("toc-collapsed") ? "collapsed" : "open"); } catch (e) {}
       });
       document.getElementById("toc").addEventListener("click", function (e) {
         if (narrow() && e.target.closest("a")) { root.classList.add("toc-collapsed"); syncCollapse(); }
@@ -720,10 +721,13 @@
   /* ---- Theme toggle (persists if storage allows; works for the session regardless) ---- */
   try {
     var tg = document.getElementById("theme-toggle");
-    if (tg) { tg.hidden = false; tg.addEventListener("click", function () {
+    if (tg) {
+      tg.setAttribute("aria-pressed", document.documentElement.dataset.theme === "light");
+      tg.hidden = false; tg.addEventListener("click", function () {
       var next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
       document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) {}
+      tg.setAttribute("aria-pressed", next === "light");
+      try { localStorage.setItem("html:document-components:theme", next); } catch (e) {}
     }); }
   } catch (e) {}
 

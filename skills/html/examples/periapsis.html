@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Periapsis · Gravity simulator</title>
+<script>try{if(localStorage.getItem('periapsis-theme')==='light')document.documentElement.dataset.mode='light'}catch{}</script>
+<style>*{box-sizing:border-box}html{color-scheme:dark;--bg:#121415;--fg:#faf8ef;--line:#ffffff38;--muted:#bcbebc}html[data-mode=light]{color-scheme:light;--bg:#f6f4ec;--fg:#1b2020;--line:#0003;--muted:#51555a}body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid var(--line);background:none;padding:10px 16px;border-radius:30px}option{background:var(--bg)}button:hover,select:hover{border-color:currentColor}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #789eff;outline-offset:4px}button{touch-action:manipulation}svg{display:block}header{display:flex;align-items:center;justify-content:space-between;gap:16px}#mode{padding:0;width:44px;height:44px;display:grid;place-items:center;flex-shrink:0}#mode svg{width:21px}h1,p{margin:0}small,.mono{font:12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}html{--bg:#090f17;--fg:#eff6fa;--muted:#9aafc1;--line:#283746;--accent:#94f4dd;--panel:#101a26}html[data-mode=light]{--accent:#086955;--panel:#fff;--bg:#edf1f2}body{font:15px system-ui,sans-serif;max-width:1850px;margin:auto;padding:0 3vw 24px;font-variant-numeric:tabular-nums}header{height:78px}header div,.row,.bar,.brand{display:flex;align-items:center;gap:12px}.brand{font-size:23px;font-weight:650;letter-spacing:-.05em}.brand svg{color:var(--accent);width:40px}header small{color:var(--muted)}main{display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:18px}#stage{position:relative;border-radius:22px;overflow:hidden;background:#040913;color:#f3f9ff;min-height:570px;height:clamp(610px,80vh,990px)}canvas{width:100%;height:100%;display:block}#status,.hud,#zoom{position:absolute;pointer-events:none;text-shadow:0 1px 8px #030913}#status{top:26px;left:26px;display:flex;align-items:center;gap:9px;font:12px monospace;letter-spacing:.1em;text-transform:uppercase}#status:before{content:'';width:8px;height:8px;border-radius:50%;background:#91f8e0;box-shadow:0 0 14px #4bffdf}#zoom{right:24px;top:24px;pointer-events:auto;display:flex;gap:6px}#zoom button{background:#09101fc4;border:1px solid #ffffff40;font-size:19px;width:42px;padding:0;height:42px}.hud{bottom:24px;left:26px;display:flex;gap:3vw}.hud small{display:block;color:#bdcedf;font-size:11px;margin-bottom:5px}.hud b{font-size:clamp(18px,2vw,34px);font-weight:500;letter-spacing:-.035em}.hud span{font-size:12px;color:#c7d2e0}aside{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:22px;align-self:start}h1{font-size:25px;letter-spacing:-.045em}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 22px}button{font-size:14px;font-weight:550;padding:11px 8px;border-radius:10px}nav button[aria-pressed=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);border-color:var(--accent)}.row,.bar{justify-content:space-between}.bar{margin-top:12px;flex-wrap:wrap}label{font-size:14px}output{color:var(--accent);font:14px monospace}input[type=range]{width:100%;margin:5px 0 12px;height:24px;accent-color:var(--accent)}.row strong{font-weight:600}hr{margin:6px 0 18px;border:0;border-top:1px solid var(--line)}.play{display:flex;gap:8px;margin:13px 0}.play button{flex:1}#run{color:var(--bg);background:var(--fg)}select{font-size:14px;padding:7px 14px}p,details{font-size:13px;color:var(--muted);line-height:1.55}summary{cursor:pointer}details{margin-top:12px}#hint{min-height:61px}input[type=checkbox]{accent-color:var(--accent)}.burn{display:flex;gap:6px;margin:10px 0 14px}.burn button{flex:1;color:var(--accent)}#burns{font-size:12px;color:var(--muted)}button:disabled{opacity:.45;cursor:default}@media(max-width:960px){main{grid-template-columns:1fr}#stage{min-height:0;height:56vh;height:56svh}aside{padding:18px}header{height:62px}header small{display:none}nav{grid-template-columns:repeat(4,1fr)}.hud{left:14px;bottom:14px;gap:4vw}#status{top:18px;left:15px}#zoom{right:12px;top:10px}#zoom button{width:34px;height:34px}#hint{min-height:0}}@media(max-width:520px){.hud span{display:block}nav button{font-size:12px;padding:12px 3px}.brand{font-size:20px}#stage{height:48svh;min-height:335px}.hud{gap:6vw}#status{font-size:10px}main{gap:10px}}</style><body><header><div class="brand"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="22" cy="22" r="12"/><ellipse cx="22" cy="22" rx="23" ry="7" transform="rotate(-40 22 22)"/><circle cx="39" cy="7" r="3" fill="currentColor"/></svg>Periapsis</div><div><small>Orbital mechanics &nbsp; / &nbsp; 01</small><button id="mode" aria-label="Light theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button></div></header>
+<main><div><div id="stage"><canvas id="space" role="img" aria-label="Live view of the probe, planet and projected trajectory. Telemetry below."></canvas><div id="status" role="status"></div><div id="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Auto fit" title="Auto fit">⊙</button><button id="plus" aria-label="Zoom in">+</button></div><div class="hud"><div><small>Altitude</small><b id="alt"></b> <span>km</span></div><div><small>Velocity</small><b id="vel"></b> <span>km/s</span></div><div><small>Flight time</small><b id="time"></b></div></div></div>
+<div class="bar"><label><input type="checkbox" id="forecast" checked> Predicted path</label><label><input type="checkbox" id="trail" checked> Flight trail</label><label>Time scale &nbsp;<select id="rate"><option>1×</option><option>30×</option><option selected>180×</option><option>600×</option><option>1500×</option></select></label></div></div>
+<aside><h1>Flight controls</h1><nav aria-label="Launch presets"><button>Circle</button><button>Ellipse</button><button>Escape</button><button>Impact</button></nav>
+<label for="mass" class="row">Planet mass<output id="massOut"></output></label><input type="range" id="mass" min="25" max="200" step="1" value="100"><label for="speed" class="row">Launch speed<output id="speedOut"></output></label><input type="range" id="speed" min="2" max="13" step="0.01" value="6.85"><label for="angle" class="row">Launch angle<output id="angleOut"></output></label><input type="range" id="angle" min="-50" max="50" step="1" value="0">
+<p>Mass changes gravity in flight. Adjusting launch speed or angle starts a new flight.</p><div class="play"><button id="run">Pause</button><button id="restart">↺ Relaunch</button></div>
+<hr><div class="row"><strong>Engine burn</strong><span id="burns">0 burns</span></div><div class="burn"><button id="slow" aria-label="Slow down by 0.25 kilometres per second">− 0.25 km/s</button><button id="fast" aria-label="Speed up by 0.25 kilometres per second">+ 0.25 km/s</button></div>
+<p id="hint"></p><details><summary>How the simulation works</summary>One probe, a spherical planet and Newtonian gravity. Radius 6,371 km. Launch altitude 4,000 km. Positive angles point away from the surface. Burns change speed along the current path. The dashed forecast assumes no further burns or gravity changes. No drag, rotation or other bodies. Flights end on contact or at 15 planet radii.</details></aside></main><script>
+const $=id=>document.getElementById(id),root=document.documentElement;
+function theme(){ $('mode').setAttribute('aria-pressed',root.dataset.mode==='light') }
+$('mode').onclick=()=>{root.dataset.mode=root.dataset.mode==='light'?'dark':'light';theme();try{localStorage.setItem('periapsis-theme',root.dataset.mode)}catch{}};
+theme();
+const canvas=$('space'),ctx=canvas.getContext('2d'),R=6371,r0=R+4000,earth=398600.44;
+let seed=53;function random(){seed=seed*16807%2147483647;return seed/2147483647}
+const stars=Array.from({length:780},()=>[random(),random(),random()**4*1.35+.3,random()*.8+.2]);
+const grid=Array.from({length:65536},random);
+function noise(x,y){
+ let a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);
+ const n=(i,j)=>grid[(i&255)+256*(j&255)];
+ return (n(a,b)*(1-u)+n(a+1,b)*u)*(1-v)+(n(a,b+1)*(1-u)+n(a+1,b+1)*u)*v
+}
+function terrain(x,y){
+ let n=0,k=.52;for(let i=0;i<6;i++){n+=noise(x,y)*k;k*=.51;x=x*2.1+8;y=y*2.1+20}return n
+}
+function globe(){
+ const img=document.createElement('canvas');img.width=img.height=560;
+ const g=img.getContext('2d'),pic=g.createImageData(560,560);
+ for(let i=0;i<560;i++)for(let j=0;j<560;j++){
+ let x=(i-280)/280,y=(j-280)/280,z=Math.sqrt(1-x*x-y*y);if(!(z>=0))continue;
+ let a=Math.atan2(x,z),b=Math.asin(y),p=terrain(4*a+12,4*b+22),q=terrain(8*a+36+2*p,14*b+4*p);
+ const light=Math.max(0,-.72*x-.57*y+.24*z),rim=(1-z)**3;
+ let base=p>.54?[48+p*61,112+p*60,117]:[10,62+80*p,95+95*p];
+ let cloud=Math.min(1,Math.max(0,(q-.48)*5)),idx=(j*560+i)*4;
+ for(let k=0;k<3;k++)pic.data[idx+k]=[4,10,21][k]+((1-cloud)*base[k]+cloud*234)*light**.65+[69,191,236][k]*rim*(.24+light);
+ pic.data[idx+3]=255
+ }
+ g.putImageData(pic,0,0);return img
+}
+const world=globe();
+let mu=earth,s,elapsed,historyPath,predicted=[],burns,zoom=1,auto=true,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,end='',preset=1;
+const presets=[[Math.sqrt(earth/r0),0],[6.85,0],[9.4,10],[5.4,-20]];
+const buttons=document.querySelectorAll('nav button');
+const radius=o=>Math.hypot(o.x,o.y),speed=o=>Math.hypot(o.u,o.v);
+function step(o,dt){
+ let k=mu*dt/2/radius(o)**3;o.u-=k*o.x;o.v-=k*o.y;
+ o.x+=o.u*dt;o.y+=o.v*dt;
+ k=mu*dt/2/radius(o)**3;o.u-=k*o.x;o.v-=k*o.y;
+}
+function orbit(o){
+ const r=radius(o),v=speed(o),h=o.x*o.v-o.y*o.u,e=v*v/2-mu/r;
+ const ecc=Math.sqrt(Math.max(0,1+2*e*h*h/(mu*mu))),peri=h*h/mu/(1+ecc);
+ const impact=peri<R&&(e<0||o.x*o.u+o.y*o.v<0);
+ return {name:impact?'Impact course':e>=0?'Escape trajectory':ecc<.003?'Circular orbit':'Elliptical orbit',period:e<0?2*Math.PI*Math.sqrt((-mu/(2*e))**3/mu):Infinity,peri,impact}
+}
+function predict(){
+ const o={...s},info=orbit(o);predicted=[o.x,o.y];
+ let dt=Math.min(8,info.period/1200);
+ for(let i=0;i<12000&&i*dt<info.period;i++){
+ step(o,dt);if(i%3===0)predicted.push(o.x,o.y);
+ if(radius(o)<=R||radius(o)>15*R)break
+ }
+ $('hint').textContent=info.impact?'The projected path crosses the surface. Try a forward burn before the probe gets too close.':isFinite(info.period)?'Closest approach: '+Math.round(info.peri-R).toLocaleString('en-US')+' km above the surface. One orbit takes '+Math.round(info.period/60).toLocaleString('en-US')+' minutes.':'The probe has enough energy to leave the planet. Slow down to try to capture it.';
+ sync()
+}
+function sync(){
+ $('status').textContent=end||orbit(s).name;
+ $('run').textContent=end?'New flight':playing?'Pause':'Resume';
+ $('burns').textContent=burns+' burn'+(burns===1?'':'s');
+ $('slow').disabled=!!end||speed(s)<=.25;$('fast').disabled=!!end;
+ $('massOut').textContent=(mu/earth).toFixed(2)+' × Earth';
+ $('speedOut').textContent=(+$('speed').value).toFixed(2)+' km/s';
+ $('angleOut').textContent=$('angle').value+'°';
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===preset))
+}
+function launch(){
+ if(end)playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ elapsed=0;end='';burns=0;auto=true;zoom=1;
+ let a=+$('angle').value*Math.PI/180,v=preset===0?presets[0][0]:+$('speed').value;
+ s={x:r0,y:0,u:v*Math.sin(a),v:-v*Math.cos(a)};historyPath=[s.x,s.y];predict()
+}
+function burn(d){
+ if(end||speed(s)+d<=0)return;
+ const k=1+d/speed(s);s.u*=k;s.v*=k;burns++;preset=-1;predict()
+}
+buttons.forEach((b,i)=>b.onclick=()=>{preset=i;mu=earth;$('mass').value=100;$('speed').value=presets[i][0].toFixed(2);$('angle').value=presets[i][1];launch()});
+$('mass').oninput=()=>{mu=earth*$('mass').value/100;preset=-1;if(end)launch();else predict()};
+for(const id of ['speed','angle'])$(id).oninput=()=>{preset=-1;launch()};
+$('run').onclick=()=>{if(end){launch();playing=true;sync()}else{playing=!playing;sync()}};
+$('restart').onclick=()=>{launch();playing=true;sync()};
+$('slow').onclick=()=>burn(-.25);$('fast').onclick=()=>burn(.25);
+$('plus').onclick=()=>{auto=false;zoom=Math.min(3,zoom*1.3)};
+$('minus').onclick=()=>{auto=false;zoom=Math.max(.12,zoom/1.3)};
+$('fit').onclick=()=>{auto=true;zoom=1};
+function advance(dt){
+ while(dt>0&&!end){
+ const t=Math.min(2,dt);step(s,t);elapsed+=t;dt-=t;
+ if(radius(s)<=R||radius(s)>=15*R){
+ end=radius(s)<=R?'Surface contact':'Beyond view';playing=false;predicted=[];
+ $('hint').textContent=end==='Surface contact'?'The probe reached the surface. Relaunch with a higher speed or a shallower descent.':'The probe crossed the simulation boundary. Relaunch to try another trajectory.';sync()
+ }}
+ if(Math.hypot(s.x-historyPath.at(-2),s.y-historyPath.at(-1))>50)historyPath.push(s.x,s.y);
+ if(historyPath.length>3600)historyPath.splice(0,2)
+}
+let last=0,w,h,dirty=true;
+function resize(){
+ const d=Math.min(2,devicePixelRatio||1);w=canvas.clientWidth;h=canvas.clientHeight;
+ canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);dirty=true
+}
+function paint(){
+ if(!w||!h)return;
+ const c=ctx,unit=Math.min(w,h-74)/5.9;
+ if(auto)zoom=Math.min(1,2.45*R/radius(s));
+ const sc=unit*zoom/R,r=R*sc,cx=w/2,cy=h/2-8;
+ const glow=c.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.7);
+ glow.addColorStop(0,'#15314a');glow.addColorStop(1,'#030713');c.fillStyle=glow;c.fillRect(0,0,w,h);
+ for(const [x,y,b,a] of stars){c.fillStyle='rgba(205,233,255,'+a+')';c.fillRect(w*x,h*y,b,b)}
+ c.save();c.translate(cx,cy);
+ function circle(rad,color){c.beginPath();c.arc(0,0,rad,0,Math.PI*2);c.fillStyle=color;c.fill()}
+ function line(points,color,width,dash=[]){
+ if(!points.length)return;
+ c.beginPath();c.moveTo(points[0]*sc,points[1]*sc);for(let i=2;i<points.length;i+=2)c.lineTo(points[i]*sc,points[i+1]*sc);
+ c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])
+ }
+ if($('forecast').checked)line(predicted,'#fdd497',1.6,[5,6]);
+ if($('trail').checked)line(historyPath,'#83f5e0',2.3);
+ c.shadowColor='#409ddb';c.shadowBlur=28;circle(r,'#1e6399');c.shadowBlur=0;c.drawImage(world,-r,-r,2*r,2*r);
+ c.translate(s.x*sc,s.y*sc);
+ if(end==='Surface contact'){circle(10,'#ff985b66');circle(4,'#ffbb7a')}
+ else{
+ c.rotate(Math.atan2(s.v,s.u));c.shadowColor='#87fff4';c.shadowBlur=14;circle(7,'#87ffe073');
+ c.shadowBlur=0;c.fillStyle='#ffc771';c.fillRect(-4,-19,8,38);
+ c.fillStyle='#284e73';for(let y of [-18,-14,-10,7,11,15])c.fillRect(-3,y,6,3);
+ c.fillStyle='white';c.beginPath();c.moveTo(13,0);c.lineTo(-7,7);c.lineTo(-4,0);c.lineTo(-7,-7);c.closePath();c.fill()
+ }
+ c.restore();
+ $('alt').textContent=Math.max(0,Math.round(radius(s)-R)).toLocaleString('en-US');$('vel').textContent=speed(s).toFixed(2);
+ $('time').textContent=[Math.floor(elapsed/3600),Math.floor(elapsed/60)%60,Math.floor(elapsed)%60].map(v=>String(v).padStart(2,'0')).join(':')
+}
+function frame(now){
+ if(playing&&last)dirty=true;if(playing&&last)advance(Math.min((now-last)/1000,.08)*parseInt($('rate').value));
+ if(playing||dirty){paint();dirty=false}
+ last=now;requestAnimationFrame(frame)
+}
+document.addEventListener('click',()=>dirty=true);document.addEventListener('input',()=>dirty=true);
+window.addEventListener('resize',resize);resize();launch();requestAnimationFrame(frame)
+</script></body></html>

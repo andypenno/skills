@@ -77,7 +77,7 @@ Grouped by domain. Agents can load every skill automatically. For skills marked 
 | `agent-authoring` | Writing or editing text an agent reads - `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, tool descriptions, subagent prompts. | auto |
 | `repoify` | Checking whether a repo follows our conventions or setting it up for coding agents. | auto |
 | `docs-audit` | Docs need checking rather than writing - stale claims, or written for the wrong reader. | approval required |
-| `html` | Conversation content needs to leave as one self-contained shareable `.html` file. | auto |
+| `html` | Creating or revising standalone HTML interfaces, simulations, visualisations and documents. | auto |
 
 ### Handover
 
