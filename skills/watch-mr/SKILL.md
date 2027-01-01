@@ -2,6 +2,7 @@
 name: watch-mr
 description: |-
   Trigger when an open PR or MR needs following over time rather than a one-off check - watch the MR, tell me when it's ready to merge, babysit this PR, has anyone reviewed it, what's changed on the MR, why can't this merge yet. Delegates to /watch-ci for pipelines and /mr-comments for review feedback.
+  Load automatically when relevant. The task requires user approval. If the user has not already requested or approved it, ask before starting.
   Keywords: watch the MR, watch the PR, babysit the MR, is it ready to merge, why can't it merge, what changed on the MR, any new comments, has it been approved, merge readiness, shepherd the PR
 ---
 

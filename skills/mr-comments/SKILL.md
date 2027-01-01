@@ -1,7 +1,7 @@
 ---
 name: mr-comments
 description: |-
-  Trigger before reading or writing any PR or MR comment. This is the only skill that posts to a PR or MR, so load it before any comment, reply, or approved review finding goes out - including mid-task straight after a code review, the moment the user says to post. Reading: address the review comments, what did the reviewer ask for, are there unresolved threads. Posting: post the findings, comment on the PR, leave feedback on the MR, publish my review, go ahead and post, reply to a thread. Also when a reviewer needs pulling back in once their comments are done. Works on GitHub and GitLab including self-hosted. For following the PR/MR over time use /watch-mr.
+  Trigger before reading, addressing or writing PR or MR comments on GitHub or GitLab, including self-hosted instances. Only this skill posts comments, replies or approved findings. Load it even mid-review when the user asks to post. Also trigger when a reviewer needs another look after fixes. For ongoing monitoring use /watch-mr.
   Keywords: review comments, MR comments, PR comments, address the feedback, fix review comments, unresolved threads, what did the reviewer say, resolve the thread, reply to the review, reviewer asked for, re-request review, reset their review, notify the reviewer, ask for another look, post a review comment, leave a comment on the PR, comment on the MR, draft a PR comment, publish my review, post the findings, go ahead and post, post these comments, post my findings, leave feedback on the PR, add inline comments, post to the PR
 ---
 

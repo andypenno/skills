@@ -2,6 +2,7 @@
 name: watch-ci
 description: |-
   Trigger when the user wants CI on a PR or MR followed to a conclusion - watch the pipeline, tell me when it goes green, is it done yet, did the checks pass, get the failing job's log, rerun the failed jobs. Works on GitHub and GitLab including self-hosted. For diagnosing why a pipeline broke, use /triage.
+  Load automatically when relevant. The task requires user approval. If the user has not already requested or approved it, ask before starting.
   Keywords: watch ci, watch the pipeline, wait for checks, did CI pass, is the pipeline green, pipeline status, failing job log, rerun failed jobs, retry the pipeline, checks still running, babysit the MR
 ---
 

@@ -2,6 +2,7 @@
 name: qa-loop
 description: |-
   Trigger when iterating on a change with a review after each round - "it's time for a qa loop", "run the loop", rounds until it comes back clean. Each round runs a /review-full pass, then you fix and re-run. Expensive: for a single review with no loop, use /review-full.
+  Load automatically when relevant. The task requires user approval. If the user has not already requested or approved it, ask before starting.
   Keywords: qa loop, qa round, run the loop, another round, iterate until clean, review after each change, fresh eyes, keep looping
 ---
 

@@ -44,7 +44,7 @@ Update with `git -C ~/.cache/andypenno-skills pull`. Restart the harness to re-d
 
 ## Skills
 
-Grouped by domain. Every skill is discoverable and user-invocable; the pattern column says who normally fires it.
+Grouped by domain. Agents can load every skill automatically. For skills marked "approval required", a direct request for the task counts as approval. Otherwise the agent must ask first.
 
 ### Engineering
 
@@ -55,7 +55,7 @@ Grouped by domain. Every skill is discoverable and user-invocable; the pattern c
 | `review-simplicity` | The question is whether the code should exist - over-engineering, duplication, dead flexibility. | auto |
 | `review-tests` | The question is the test suite - coverage of the change, false confidence, flakiness. | auto |
 | `manual-qa` | A change needs confirming by running it rather than reading it. | auto |
-| `qa-loop` | Independent subagent reviewers, round-based until every lens returns PASS. | usually user |
+| `qa-loop` | Independent subagent reviewers, round-based until every lens returns PASS. | approval required |
 | `changelog` | What changed between two points in git history needs writing up. | auto |
 | `hooks` | Authoring or debugging a verification hook - git pre-commit/pre-push, or a Claude Stop hook. | auto |
 | `secret-hygiene` | A credential may be in the tree, the history, or a log; or a repo is about to go public. | auto |
@@ -66,9 +66,9 @@ Grouped by domain. Every skill is discoverable and user-invocable; the pattern c
 |---|---|---|
 | `triage` | Something that worked has broken and the question is when and why. | auto |
 | `measure` | Before any benchmark, profile or leak hunt, and for any before/after comparison. | auto |
-| `watch-mr` | An open PR/MR needs following over time until it is mergeable. Owns the merge-readiness gate. | usually user |
+| `watch-mr` | An open PR/MR needs following over time until it is mergeable. Owns the merge-readiness gate. | approval required |
 | `mr-comments` | Review feedback needs reading or acting on; unresolved threads. | auto |
-| `watch-ci` | CI on a PR or MR needs following to a conclusion. GitHub and GitLab, incl. self-hosted. | usually user |
+| `watch-ci` | CI on a PR or MR needs following to a conclusion. GitHub and GitLab, incl. self-hosted. | approval required |
 
 ### Authoring
 
@@ -76,14 +76,14 @@ Grouped by domain. Every skill is discoverable and user-invocable; the pattern c
 |---|---|---|
 | `agent-authoring` | Writing or editing text an agent reads - `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, tool descriptions, subagent prompts. | auto |
 | `repoify` | Checking whether a repo follows our conventions or setting it up for coding agents. | auto |
-| `docs-audit` | Docs need checking rather than writing - stale claims, or written for the wrong reader. | usually user |
+| `docs-audit` | Docs need checking rather than writing - stale claims, or written for the wrong reader. | approval required |
 | `html` | Conversation content needs to leave as one self-contained shareable `.html` file. | auto |
 
 ### Handover
 
 | Skill | Fires when | Pattern |
 |---|---|---|
-| `handoff` | Your own work continues in another session or by another agent. | usually user |
+| `handoff` | Your own work continues in another session or by another agent. | approval required |
 | `agent-brief` | An agent owning a different system needs a contract block carried to it. | auto |
 | `workstream` | Substantial work needs retained working files, explicit task contracts and `RESULT.md` handovers. | auto |
 | `tickets` | Writing to a ticket in any tracker: Problem, Repro, Cause, Fix, Done when, plus the Jira mechanics. | auto |
