@@ -50,7 +50,7 @@ Grouped by domain. Agents can load every skill automatically. For skills marked 
 
 | Skill | Fires when | Pattern |
 |---|---|---|
-| `review-full` | A review is asked for without a named lens. Resolves the scope, spawns the lenses and merges their reports. | auto |
+| `review` | A review is asked for without a named lens. Resolves the scope, spawns the lenses and merges their reports. | auto |
 | `review-correctness` | The question is whether the change is *right* - bugs, edge cases, blast radius. | auto |
 | `review-simplicity` | The question is whether the code should exist - over-engineering, duplication, dead flexibility. | auto |
 | `review-tests` | The question is the test suite - coverage of the change, false confidence, flakiness. | auto |

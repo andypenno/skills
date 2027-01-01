@@ -1,7 +1,7 @@
 ---
 name: agent-authoring
 description: |-
-  Trigger before writing the prompt for an agent you are about to spawn - "spin up N subagents to", "write a prompt for the agent to", "get some subagents to". Also before writing or editing any other text an agent reads: SKILL.md, CLAUDE.md, AGENTS.md, MCP tool descriptions. Also when an instruction is being ignored, a skill isn't firing, a rule may sit in the wrong file, or instruction files need trimming or reordering. Do NOT trigger to review a code diff (that is /review-full, which spawns this as the lens for agent-facing text). For a prompt carried to another system use /agent-brief; for one pasted into a fresh session use /handoff.
+  Trigger before writing the prompt for an agent you are about to spawn - "spin up N subagents to", "write a prompt for the agent to", "get some subagents to". Also before writing or editing any other text an agent reads: SKILL.md, CLAUDE.md, AGENTS.md, MCP tool descriptions. Also when an instruction is being ignored, a skill isn't firing, a rule may sit in the wrong file, or instruction files need trimming or reordering. Do NOT trigger to review a code diff (that is /review, which spawns this as the lens for agent-facing text). For a prompt carried to another system use /agent-brief; for one pasted into a fresh session use /handoff.
   Keywords: subagent prompt, spawn prompt, spin up subagents, write a prompt for the agent, roster of agents, skill, SKILL.md, CLAUDE.md, AGENTS.md, instructions file, agent instructions, tool description, why isn't this skill triggering, where should this rule live
 ---
 
@@ -19,7 +19,7 @@ The description is the only part the model sees before deciding whether to load 
 # ✅ trigger-shaped
 description: |-
   Trigger when the user wants to know what changed between two points in git history…
-  Do NOT trigger to judge the quality of a diff (that is /review-full).
+  Do NOT trigger to judge the quality of a diff (that is /review).
   Keywords: changelog, release notes, what changed, since last tag
 
 # ❌ summary-shaped
