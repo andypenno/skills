@@ -75,6 +75,7 @@ Grouped by domain. Every skill is discoverable and user-invocable; the pattern c
 | Skill | Fires when | Pattern |
 |---|---|---|
 | `agent-authoring` | Writing or editing text an agent reads - `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, tool descriptions, subagent prompts. | auto |
+| `repoify` | Checking whether a repo follows our conventions or setting it up for coding agents. | auto |
 | `docs-audit` | Docs need checking rather than writing - stale claims, or written for the wrong reader. | usually user |
 | `html` | Conversation content needs to leave as one self-contained shareable `.html` file. | auto |
 
