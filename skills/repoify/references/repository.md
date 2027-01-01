@@ -8,7 +8,7 @@ Could a fresh agent reproduce the build and verify the result without this machi
 
 ## Agent entry points
 
-Use root `AGENTS.md` for shared guidance. Keep area-specific exceptions near the code. For Claude Code use root `CLAUDE.md` containing `@AGENTS.md` or an equivalent working mapping. Preserve Claude-only rules separately. Check imports resolve without cycles.
+Use root `AGENTS.md` for shared guidance. Keep area-specific exceptions near the code. Always put Claude's entry point at `.claude/CLAUDE.md` with exactly one line, `@../AGENTS.md`. Never leave a root `CLAUDE.md`. Reconcile any unique instructions before replacing an existing file.
 
 When local skills exist, prefer `.agents/skills/` with `.claude/skills` linked to `../.agents/skills`. Link the directory so new skills appear automatically. Preserve a working reverse link. Never replace a real directory with a link without reconciling its contents. Check what Git actually tracks, including link targets.
 

@@ -25,6 +25,15 @@ done
 echo TODO.md > "$repo/.gitignore"
 check 1 'FAIL docs/plans/'
 echo /docs/plans/ > "$repo/.gitignore"
+check 1 'FAIL .claude/CLAUDE.md'
+echo '@AGENTS.md' > "$repo/.claude/CLAUDE.md"
+check 1 'FAIL .claude/CLAUDE.md'
+printf '%s\n' '@../AGENTS.md' 'Extra instructions' > "$repo/.claude/CLAUDE.md"
+check 1 'FAIL .claude/CLAUDE.md'
+echo '@../AGENTS.md' > "$repo/.claude/CLAUDE.md"
+echo '@AGENTS.md' > "$repo/CLAUDE.md"
+check 1 'FAIL CLAUDE.md'
+mv "$repo/CLAUDE.md" "$repo/old-import"
 check 0 'Skill definitions found: 1'
 touch "$repo/docs/plans/TODO.md"
 git -C "$repo" add -f docs/plans/TODO.md

@@ -10,6 +10,14 @@ for file in README.md AGENTS.md docs/README.md; do
     [ -s "$file" ] || fail "$file missing or empty"
 done
 
+if [ -e CLAUDE.md ] || [ -L CLAUDE.md ]; then
+    fail "CLAUDE.md belongs in .claude/ only"
+fi
+if [ ! -f .claude/CLAUDE.md ] || [ -L .claude/CLAUDE.md ] ||
+    ! awk 'END { exit !(NR == 1 && $0 ~ /^@\.\.\/AGENTS\.md\r?$/) }' .claude/CLAUDE.md; then
+    fail ".claude/CLAUDE.md must contain only @../AGENTS.md"
+fi
+
 # A personal ignore rule can hide a missing repository rule.
 rule=$(git check-ignore --no-index -v -- docs/plans/) || {
     [ "$?" -eq 1 ] || exit 2
